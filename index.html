@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScrollkeAtasrenal - VSC</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f5f5f5;
+        }
+        .content {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .long-section {
+            height: 2500px;
+            background: linear-gradient(to bottom, #e0f7fa, #fff);
+            padding: 20px;
+        }
+        /* Tombol Scroll ke Atas */
+        #scrollTopBtn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: #e91e63;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s, transform 0.3s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        #scrollTopBtn.show {
+            opacity: 0.7;
+        }
+        #scrollTopBtn:hover {
+            opacity: 1 !important;
+            transform: scale(1.1);
+            background-color: #d81b60;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="content">
+        <h1>Latihan Scroll ke Atas</h1>
+        <p>Scroll ke bawah lebih dari 500px untuk melihat tombol muncul.</p>
+        <div class="long-section">
+            <p style="text-align: center; font-size: 1.2em;">👇 Scroll ke bawah!</p>
+        </div>
+    </div>
+
+    <button id="scrollTopBtn" title="Kembali ke atas">↑</button>
+
+    <script>
+        const btn = document.getElementById('scrollTopBtn');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                btn.classList.add('show');
+            } else {
+                btn.classList.remove('show');
+            }
+        });
+
+        btn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+
+</body>
+</html>
